@@ -18,11 +18,15 @@ _REMAIN = bytes([49, 48] + [48] * 254)
 
 def solve_one(rows, cols, grid):
     width = cols + 1  # newline at each row end is a wall column
+    e_pos = grid.find(69)
+    s_pos = grid.find(83)
+    if 35 not in grid:  # no '#': fully open, Manhattan distance is exact
+        return (abs(s_pos // width - e_pos // width)
+                + abs(s_pos % width - e_pos % width))
     n = rows * width
     open_mask = int(grid.translate(_OPEN), 2)
-    e_pos = grid.find(69)
     e_bit = 1 << (n - 1 - e_pos)
-    s_bit = 1 << (n - 1 - grid.find(83))
+    s_bit = 1 << (n - 1 - s_pos)
 
     # Probe from E for a few layers: if E is shut in a small pocket (or a
     # small disconnected component) this exhausts at once and the maze is
